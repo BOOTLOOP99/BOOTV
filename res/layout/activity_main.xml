@@ -1,0 +1,2186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/yt_dark_bg">
+
+    <!-- ========================================== -->
+    <!-- 1. YOUTUBE TOP APP BAR (When Browsing)    -->
+    <!-- ========================================== -->
+    <LinearLayout
+        android:id="@+id/yt_app_header"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/catalog_dark_bg"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp">
+
+        <!-- Left: Brand "B" Logo Badge -->
+        <FrameLayout
+            android:id="@+id/header_brand"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_brand_b_logo"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="B"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center" />
+        </FrameLayout>
+
+        <!-- Center: Pill Search Bar -->
+        <LinearLayout
+            android:id="@+id/layout_search_box"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:background="@drawable/bg_pill_search"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp">
+
+            <TextView
+                android:id="@+id/btn_header_search"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍"
+                android:textColor="@color/catalog_text_muted"
+                android:textSize="13sp"
+                android:layout_marginRight="8dp" />
+
+            <EditText
+                android:id="@+id/edit_search_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:hint="Search videos, models..."
+                android:textColorHint="@color/catalog_text_muted"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:background="@null"
+                android:imeOptions="actionSearch"
+                android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/btn_search_submit"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:text="➔"
+                android:textColor="@color/brand_pink_red"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Right Action 1: Shuffle / Random Button -->
+        <TextView
+            android:id="@+id/btn_header_random"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:text="🔀"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Right Action 2: Settings Gear -->
+        <TextView
+            android:id="@+id/btn_header_profile"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="4dp"
+            android:text="⚙"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Hidden anchor for compatibility with Cast listener -->
+        <TextView
+            android:id="@+id/btn_header_cast"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- ========================================== -->
+    <!-- 2. HORIZONTAL CATEGORY CHIPS BAR          -->
+    <!-- ========================================== -->
+    <HorizontalScrollView
+        android:id="@+id/yt_chips_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_below="@+id/yt_app_header"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:background="@color/yt_dark_bg"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/chip_all"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="All"
+                android:textColor="@color/yt_chip_selected_text"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/yt_chip_active"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/chip_trending"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="Trending"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:background="@drawable/yt_chip_inactive"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/chip_movies"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="Movies"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:background="@drawable/yt_chip_inactive"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/chip_series"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="Series"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:background="@drawable/yt_chip_inactive"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/chip_anime"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="Anime"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:background="@drawable/yt_chip_inactive"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/chip_action"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="Action"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:background="@drawable/yt_chip_inactive"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/chip_recently"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="Recently Added"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:background="@drawable/yt_chip_inactive"
+                android:layout_marginRight="12dp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- ========================================== -->
+    <!-- MODERN STREAMING CATALOG HUB               -->
+    <!-- ========================================== -->
+    <ScrollView
+        android:id="@+id/layout_portal_hub"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/yt_app_header"
+        android:layout_above="@+id/yt_bottom_nav"
+        android:background="@color/catalog_dark_bg"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="24dp">
+
+            <!-- ========================================== -->
+            <!-- 1. HERO FEATURED SECTION                   -->
+            <!-- ========================================== -->
+            <FrameLayout
+                android:id="@+id/card_hero_featured"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_card"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Badges Row: 18+ and FEATURED -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/badge_hero_18"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="18+"
+                            android:textColor="@color/white"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:background="@drawable/badge_18_plus"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp" />
+
+                        <TextView
+                            android:id="@+id/badge_hero_featured"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="8dp"
+                            android:text="FEATURED"
+                            android:textColor="#E6FFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:background="@drawable/badge_featured"
+                            android:paddingLeft="9dp"
+                            android:paddingRight="9dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp" />
+                    </LinearLayout>
+
+                    <!-- Hero Title -->
+                    <TextView
+                        android:id="@+id/txt_hero_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="From Panty Sniffer to Muff Huffer"
+                        android:textColor="@color/white"
+                        android:textSize="21sp"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-black"
+                        android:lineSpacingExtra="2dp" />
+
+                    <!-- Metadata Row -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/txt_hero_meta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="37 : 01  •  MyPervyFamily  •  Krystal Sparks  • "
+                            android:textColor="@color/catalog_text_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/badge_hero_new"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="2dp"
+                            android:text="NEW"
+                            android:textColor="@color/catalog_badge_new"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:background="@drawable/badge_new"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp" />
+                    </LinearLayout>
+
+                    <!-- Action Buttons Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <!-- Primary: Watch Now -->
+                        <LinearLayout
+                            android:id="@+id/btn_hero_watch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:background="@drawable/btn_watch_gradient"
+                            android:paddingLeft="18dp"
+                            android:paddingRight="18dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="▶"
+                                android:textColor="@color/white"
+                                android:textSize="11sp"
+                                android:layout_marginRight="6dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Watch now"
+                                android:textColor="@color/white"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Secondary: Internal Player -->
+                        <LinearLayout
+                            android:id="@+id/btn_hero_player"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginLeft="10dp"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:background="@drawable/btn_dark_pill"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📺"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:layout_marginRight="6dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Internal player"
+                                android:textColor="@color/white"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Third Action: Save -->
+                    <LinearLayout
+                        android:id="@+id/btn_hero_save"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:background="@drawable/btn_dark_pill"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="16dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="♡"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:layout_marginRight="6dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Save"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ========================================== -->
+            <!-- 2. BROWSE BY CATEGORY SECTION              -->
+            <!-- ========================================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Browse by category"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/btn_all_categories"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="All categories ❯"
+                    android:textColor="@color/catalog_text_muted"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <!-- Horizontal Scrollable Category Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none"
+                android:overScrollMode="never">
+
+                <LinearLayout
+                    android:id="@+id/container_category_chips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Chip: 18-23 -->
+                    <TextView
+                        android:id="@+id/chip_18_23"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="18-23"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_category_pill"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Chip: Anal -->
+                    <TextView
+                        android:id="@+id/chip_anal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Anal"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_category_pill"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Chip: Asian -->
+                    <TextView
+                        android:id="@+id/chip_asian"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Asian"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_category_pill"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Chip: Big Cock -->
+                    <TextView
+                        android:id="@+id/chip_big_cock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Big Cock"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_category_pill"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Chip: Beautiful tits -->
+                    <TextView
+                        android:id="@+id/chip_beautiful_tits"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Beautiful tits"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_category_pill"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Chip: MILF -->
+                    <TextView
+                        android:id="@+id/chip_milf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MILF"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_category_pill"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Chip: Anime -->
+                    <TextView
+                        android:id="@+id/chip_anime_cat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚡ Anime"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:background="@drawable/bg_category_pill"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- ========================================== -->
+            <!-- 3. CONTINUE WATCHING SECTION               -->
+            <!-- ========================================== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Continue watching"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_continue_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp"
+                    android:text="2"
+                    android:textColor="@color/catalog_text_muted"
+                    android:textSize="14sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/btn_continue_history"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="History ❯"
+                    android:textColor="@color/catalog_text_muted"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <!-- Horizontal Carousel of Video Cards -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none"
+                android:overScrollMode="never">
+
+                <LinearLayout
+                    android:id="@+id/container_continue_watching"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Card 1 -->
+                    <LinearLayout
+                        android:id="@+id/card_continue_1"
+                        android:layout_width="200dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginRight="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:background="@drawable/bg_video_card">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/bg_thumbnail_spicy"
+                                android:scaleType="centerCrop" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/card_overlay_spicy" />
+
+                            <TextView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:layout_gravity="top|right"
+                                android:layout_margin="6dp"
+                                android:gravity="center"
+                                android:text="♡"
+                                android:textColor="@color/white"
+                                android:textSize="13sp"
+                                android:background="@drawable/bg_fav_circle" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="bottom|left"
+                                android:layout_margin="6dp"
+                                android:text="SISKA TV"
+                                android:textColor="#D9FFFFFF"
+                                android:textSize="8sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/badge_watermark_siska"
+                                android:paddingLeft="5dp"
+                                android:paddingRight="5dp"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="bottom|right"
+                                android:layout_margin="6dp"
+                                android:text="30:51"
+                                android:textColor="@color/white"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/badge_duration_pill"
+                                android:paddingLeft="5dp"
+                                android:paddingRight="5dp"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/txt_card1_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Codi Vore, Chantal Danielle, Skyla Sun - Two Brats Beg For Her Stra..."
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:maxLines="2"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/txt_card1_studio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Brazzers"
+                            android:textColor="@color/catalog_text_muted"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Card 2 -->
+                    <LinearLayout
+                        android:id="@+id/card_continue_2"
+                        android:layout_width="200dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginRight="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="115dp"
+                            android:background="@drawable/bg_video_card">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/bg_thumbnail_anime"
+                                android:scaleType="centerCrop" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/card_overlay_anime" />
+
+                            <TextView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:layout_gravity="top|right"
+                                android:layout_margin="6dp"
+                                android:gravity="center"
+                                android:text="♡"
+                                android:textColor="@color/white"
+                                android:textSize="13sp"
+                                android:background="@drawable/bg_fav_circle" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="bottom|left"
+                                android:layout_margin="6dp"
+                                android:text="SISKA TV"
+                                android:textColor="#D9FFFFFF"
+                                android:textSize="8sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/badge_watermark_siska"
+                                android:paddingLeft="5dp"
+                                android:paddingRight="5dp"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="bottom|right"
+                                android:layout_margin="6dp"
+                                android:text="33:19"
+                                android:textColor="@color/white"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/badge_duration_pill"
+                                android:paddingLeft="5dp"
+                                android:paddingRight="5dp"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/txt_card2_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Maevaa Sinaloa - Her 1st Ever Gangbang Double Penetration"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:maxLines="2"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/txt_card2_studio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="PornBox"
+                            android:textColor="@color/catalog_text_muted"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Hidden compatibility anchors for card_spicy & card_anime -->
+            <View
+                android:id="@+id/card_spicy"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+            <View
+                android:id="@+id/card_anime"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+            <View
+                android:id="@+id/btn_enter_spicy"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+            <View
+                android:id="@+id/btn_enter_anime"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/badge_spicy_pill"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/badge_anime_pill"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+
+    <!-- ========================================== -->
+    <!-- 3. WEBVIEW CONTENT VIEWPORTS (DUAL TABS)   -->
+    <!-- ========================================== -->
+    <WebView
+        android:id="@+id/webview_spicy"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/yt_chips_scroll"
+        android:layout_above="@+id/yt_bottom_nav"
+        android:visibility="gone" />
+
+    <WebView
+        android:id="@+id/webview_anime"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/yt_chips_scroll"
+        android:layout_above="@+id/yt_bottom_nav"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_below="@+id/yt_chips_scroll"
+        android:progressDrawable="@drawable/yt_seekbar_progress"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/error_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/error_network"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:gravity="center" />
+
+        <Button
+            android:id="@+id/btn_retry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/retry"
+            android:textColor="@color/white"
+            android:background="@color/accent_red"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp" />
+    </LinearLayout>
+
+    <!-- 60% Transparent Floating Settings Button -->
+    <FrameLayout
+        android:id="@+id/fab_settings"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="62dp"
+        android:layout_marginRight="18dp"
+        android:background="@drawable/fab_background"
+        android:alpha="0.6"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="⚙"
+            android:textColor="@color/white"
+            android:textSize="24sp" />
+    </FrameLayout>
+
+    <!-- Bootloop Launch Signature Popup -->
+    <LinearLayout
+        android:id="@+id/popup_bootloop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/yt_bottom_nav"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="16dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/popup_bootloop"
+        android:elevation="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚡ CREATED BY BOOTLOOP ⚡"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BOOTV YouTube Pro Edition"
+            android:textColor="@color/yt_red"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- ========================================== -->
+    <!-- 4. IN-APP BOTTOM BAR PILLED MINI-PLAYER   -->
+    <!-- ========================================== -->
+    <RelativeLayout
+        android:id="@+id/mini_player_container"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_above="@+id/yt_bottom_nav"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/pill_player_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="14dp"
+        android:visibility="gone">
+
+        <!-- Mini Video Surface / Rounded Preview Holder -->
+        <FrameLayout
+            android:id="@+id/mini_video_surface"
+            android:layout_width="66dp"
+            android:layout_height="match_parent"
+            android:layout_alignParentLeft="true"
+            android:layout_margin="5dp"
+            android:background="@drawable/pill_preview_rounded">
+
+            <TextView
+                android:id="@+id/txt_mini_channel_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="▶"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </FrameLayout>
+
+        <!-- Title & Subtitle Info -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toRightOf="@+id/mini_video_surface"
+            android:layout_toLeftOf="@+id/mini_controls"
+            android:layout_centerVertical="true"
+            android:orientation="vertical"
+            android:paddingLeft="8dp"
+            android:paddingRight="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/txt_mini_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌶️ SPICY"
+                    android:textColor="@color/yt_red"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:layout_marginRight="5dp" />
+
+                <TextView
+                    android:id="@+id/txt_mini_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Playing Stream"
+                    android:textColor="@color/yt_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:singleLine="true"
+                    android:ellipsize="marquee" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txt_mini_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Last Played • Tap to expand"
+                android:textColor="@color/yt_text_secondary"
+                android:textSize="10sp"
+                android:singleLine="true"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Mini Controls (Play/Pause, Expand & Dismiss) -->
+        <LinearLayout
+            android:id="@+id/mini_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:orientation="horizontal"
+            android:layout_marginRight="6dp">
+
+            <TextView
+                android:id="@+id/btn_mini_play_pause"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:text="▶"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/btn_mini_expand"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:text="⤢"
+                android:textColor="@color/yt_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/btn_mini_close"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:text="✕"
+                android:textColor="@color/yt_text_secondary"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <!-- Red Micro Scrubber at bottom of mini pill card -->
+        <ProgressBar
+            android:id="@+id/pb_mini_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2.5dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginBottom="2dp"
+            android:max="1000"
+            android:progress="0"
+            android:progressDrawable="@drawable/yt_seekbar_progress" />
+    </RelativeLayout>
+
+
+
+    <!-- ========================================== -->
+    <!-- 5. YOUTUBE 4-TAB BOTTOM NAVIGATION BAR    -->
+    <!-- ========================================== -->
+    <LinearLayout
+        android:id="@+id/yt_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_alignParentBottom="true"
+        android:background="#FF101117"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Tab 1: Home -->
+        <LinearLayout
+            android:id="@+id/tab_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/icon_tab_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⌂"
+                android:textColor="@color/brand_pink_red"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txt_tab_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home"
+                android:textColor="@color/brand_pink_red"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Tab 2: Browse -->
+        <LinearLayout
+            android:id="@+id/tab_trending"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/icon_tab_browse"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⊞"
+                android:textColor="@color/catalog_text_muted"
+                android:textSize="19sp" />
+
+            <TextView
+                android:id="@+id/txt_tab_trending"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Browse"
+                android:textColor="@color/catalog_text_muted"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Tab 3: Library -->
+        <LinearLayout
+            android:id="@+id/tab_library"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/icon_tab_library"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♡"
+                android:textColor="@color/catalog_text_muted"
+                android:textSize="19sp" />
+
+            <TextView
+                android:id="@+id/txt_tab_library"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Library"
+                android:textColor="@color/catalog_text_muted"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Tab 4: Search -->
+        <LinearLayout
+            android:id="@+id/tab_you"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/icon_tab_search"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍"
+                android:textColor="@color/catalog_text_muted"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txt_tab_you"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Search"
+                android:textColor="@color/catalog_text_muted"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ========================================== -->
+    <!-- 6. FULLSCREEN YOUTUBE VIDEO CONTAINER      -->
+    <!-- ========================================== -->
+    <FrameLayout
+        android:id="@+id/fullscreen_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black"
+        android:visibility="gone">
+
+        <!-- Video Surface Holder (where WebChromeClient attaches custom view) -->
+        <FrameLayout
+            android:id="@+id/video_surface_holder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center" />
+
+        <!-- Transparent gesture detection layer -->
+        <View
+            android:id="@+id/gesture_touch_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- YouTube Top Header Bar -->
+        <LinearLayout
+            android:id="@+id/player_top_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="24dp"
+            android:background="@drawable/yt_panel_top"
+            android:clickable="true"
+            android:focusable="true">
+
+            <!-- YouTube Down Arrow Minimize Button -->
+            <TextView
+                android:id="@+id/btn_player_close"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="∨"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Title & Channel info -->
+            <TextView
+                android:id="@+id/txt_player_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:text="BOOTV Player"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:singleLine="true"
+                android:ellipsize="marquee" />
+
+            <!-- Quality Badge -->
+            <TextView
+                android:id="@+id/txt_player_quality"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:text="HD"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/badge_beta"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:layout_marginRight="8dp" />
+
+            <!-- Clock & Battery Status Chip -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/m3_chip"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:layout_marginRight="8dp">
+
+                <TextView
+                    android:id="@+id/txt_player_clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="12:00"
+                    android:textColor="@color/white"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_player_battery"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" 🔋 100%"
+                    android:textColor="@color/neon_cyan"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginLeft="4dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_aspect_ratio"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="⤢ Fit"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:background="@drawable/m3_chip"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/btn_pip"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="❐ PiP"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:background="@drawable/m3_chip"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:layout_marginRight="8dp" />
+
+            <TextView
+                android:id="@+id/btn_player_browse"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="📁 Browse"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:background="@drawable/m3_chip"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:layout_marginRight="8dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+
+            <TextView
+                android:id="@+id/btn_lock"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="🔓 Lock"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:background="@drawable/m3_chip"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp" />
+        </LinearLayout>
+
+        <!-- ========================================== -->
+        <!-- YOUTUBE CENTER PLAYBACK CONTROLS OVERLAY   -->
+        <!-- ========================================== -->
+        <LinearLayout
+            android:id="@+id/yt_center_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- Rewind 10s -->
+            <TextView
+                android:id="@+id/btn_rewind_10"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:text="↺\n10"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/yt_btn_center_skip"
+                android:layout_marginRight="28dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Large Center Play / Pause -->
+            <TextView
+                android:id="@+id/btn_play_pause"
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:text="▶"
+                android:textColor="@color/white"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/yt_btn_center_play"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Forward 10s -->
+            <TextView
+                android:id="@+id/btn_forward_10"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:text="↻\n10"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/yt_btn_center_skip"
+                android:layout_marginLeft="28dp"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <!-- Left Double-Tap Seek Zone -->
+        <FrameLayout
+            android:id="@+id/seek_zone_left"
+            android:layout_width="140dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="left"
+            android:background="@drawable/m3_seek_zone_left"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⏪"
+                    android:textSize="26sp"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="-10s"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Right Double-Tap Seek Zone -->
+        <FrameLayout
+            android:id="@+id/seek_zone_right"
+            android:layout_width="140dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="right"
+            android:background="@drawable/m3_seek_zone_right"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⏩"
+                    android:textSize="26sp"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+10s"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Long-Press 2x Speed Boost Badge -->
+        <LinearLayout
+            android:id="@+id/badge_speed_boost"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/m3_speed_badge"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txt_speed_boost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ 2.0x Speed Playing"
+                android:textColor="@color/yt_red"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Vertical Brightness Bar (Left) -->
+        <LinearLayout
+            android:id="@+id/hud_brightness"
+            android:layout_width="66dp"
+            android:layout_height="170dp"
+            android:layout_gravity="center_vertical|left"
+            android:layout_marginLeft="28dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/m3_bar_pill"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="☀️"
+                android:textSize="18sp"
+                android:textColor="@color/white" />
+
+            <FrameLayout
+                android:layout_width="28dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp">
+
+                <ProgressBar
+                    android:id="@+id/pb_brightness"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="86dp"
+                    android:layout_height="6dp"
+                    android:layout_gravity="center"
+                    android:rotation="270"
+                    android:max="100"
+                    android:progress="75"
+                    android:progressDrawable="@drawable/m3_vertical_bar" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/txt_brightness"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="75%"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Vertical Volume Bar (Right) -->
+        <LinearLayout
+            android:id="@+id/hud_volume"
+            android:layout_width="66dp"
+            android:layout_height="170dp"
+            android:layout_gravity="center_vertical|right"
+            android:layout_marginRight="28dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/m3_bar_pill"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txt_volume_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔊"
+                android:textSize="18sp"
+                android:textColor="@color/white" />
+
+            <FrameLayout
+                android:layout_width="28dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp">
+
+                <ProgressBar
+                    android:id="@+id/pb_volume"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="86dp"
+                    android:layout_height="6dp"
+                    android:layout_gravity="center"
+                    android:rotation="270"
+                    android:max="100"
+                    android:progress="75"
+                    android:progressDrawable="@drawable/m3_vertical_bar" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/txt_volume"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="75%"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Fast Forward / Rewind Seek HUD -->
+        <LinearLayout
+            android:id="@+id/hud_seek"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/m3_panel_top"
+            android:paddingLeft="28dp"
+            android:paddingRight="28dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="18dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txt_seek_target"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00"
+                android:textColor="@color/white"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/txt_seek_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="[+00:00]"
+                android:textColor="@color/yt_red"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/txt_seek_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Release to Seek"
+                android:textColor="@color/m3_secondary_text"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Action Feedback Toast/HUD -->
+        <TextView
+            android:id="@+id/hud_feedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="90dp"
+            android:text="Action"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/m3_chip"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:visibility="gone" />
+
+        <!-- ========================================== -->
+        <!-- YOUTUBE BOTTOM SCRUBBER & TIMELINE BAR     -->
+        <!-- ========================================== -->
+        <LinearLayout
+            android:id="@+id/player_bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="14dp"
+            android:background="@drawable/yt_panel_bottom"
+            android:clickable="true"
+            android:focusable="true">
+
+            <!-- Scrubber Row: [Time Current] =====[Thumb]===== [Time Total] [Actions] -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/txt_time_current"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textStyle="bold" />
+
+                <SeekBar
+                    android:id="@+id/player_seekbar"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:max="1000"
+                    android:progress="0"
+                    android:splitTrack="false"
+                    android:progressDrawable="@drawable/yt_seekbar_progress"
+                    android:thumb="@drawable/yt_seekbar_thumb"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp" />
+
+                <TextView
+                    android:id="@+id/txt_time_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00"
+                    android:textColor="@color/yt_text_secondary"
+                    android:fontFamily="sans-serif-medium"
+                    android:textSize="12sp"
+                    android:layout_marginRight="10dp" />
+
+                <TextView
+                    android:id="@+id/btn_speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="⚡ 1.0x"
+                    android:textColor="@color/white"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:background="@drawable/m3_chip"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_marginRight="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_fullscreen_ext_player"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="📺 VLC"
+                    android:textColor="@color/yt_red"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:background="@drawable/m3_chip"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ========================================== -->
+    <!-- 7. SECURITY KEYPAD & PIN LOCK OVERLAY      -->
+    <!-- ========================================== -->
+    <RelativeLayout
+        android:id="@+id/lock_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/yt_dark_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp">
+
+            <!-- Circular Author Avatar -->
+            <ImageView
+                android:id="@+id/img_author_lock"
+                android:layout_width="74dp"
+                android:layout_height="74dp"
+                android:src="@drawable/author_avatar"
+                android:contentDescription="Author Avatar"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CREATED BY BOOTLOOP"
+                android:textColor="@color/yt_red"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.04"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/txt_lock_prompt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enter PIN to Unlock"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="18dp" />
+
+            <!-- PIN Indicator Dots -->
+            <LinearLayout
+                android:id="@+id/pin_dots_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="24dp">
+
+                <View
+                    android:id="@+id/dot_1"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/pin_dot_empty"
+                    android:layout_margin="6dp" />
+
+                <View
+                    android:id="@+id/dot_2"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/pin_dot_empty"
+                    android:layout_margin="6dp" />
+
+                <View
+                    android:id="@+id/dot_3"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/pin_dot_empty"
+                    android:layout_margin="6dp" />
+
+                <View
+                    android:id="@+id/dot_4"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/pin_dot_empty"
+                    android:layout_margin="6dp" />
+            </LinearLayout>
+
+            <!-- 3x4 Glassmorphism Numeric Keypad -->
+            <TableLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <!-- Row 1 -->
+                <TableRow android:gravity="center" android:layout_marginBottom="10dp">
+                    <TextView
+                        android:id="@+id/key_1"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="1"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_2"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="2"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_3"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="3"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                </TableRow>
+
+                <!-- Row 2 -->
+                <TableRow android:gravity="center" android:layout_marginBottom="10dp">
+                    <TextView
+                        android:id="@+id/key_4"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="4"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_5"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="5"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_6"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="6"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                </TableRow>
+
+                <!-- Row 3 -->
+                <TableRow android:gravity="center" android:layout_marginBottom="10dp">
+                    <TextView
+                        android:id="@+id/key_7"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="7"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_8"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="8"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_9"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="9"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                </TableRow>
+
+                <!-- Row 4 -->
+                <TableRow android:gravity="center">
+                    <TextView
+                        android:id="@+id/key_bio"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="👆"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_0"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="0"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                    <TextView
+                        android:id="@+id/key_del"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:text="⌫"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:gravity="center"
+                        android:background="@drawable/btn_keypad"
+                        android:layout_margin="6dp" />
+                </TableRow>
+            </TableLayout>
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- ========================================== -->
+    <!-- 8. MANDATORY OTA UPDATE LOCKOUT SCREEN     -->
+    <!-- ========================================== -->
+    <RelativeLayout
+        android:id="@+id/layout_update_lockout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FA0B0F19"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="28dp">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:src="@mipmap/ic_launcher"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚠️ UPDATE REQUIRED"
+                android:textColor="@color/yt_red"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txt_lockout_version_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="This version of BOOTV is no longer supported."
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/txt_lockout_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="To ensure uninterrupted streaming and access to the latest security &amp; performance features, you must update to continue."
+                android:textColor="@color/gray"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginBottom="24dp" />
+
+            <Button
+                android:id="@+id/btn_lockout_update"
+                android:layout_width="220dp"
+                android:layout_height="44dp"
+                android:text="⚡ Update Now"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:background="@drawable/btn_action_pill"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btn_lockout_exit"
+                android:layout_width="220dp"
+                android:layout_height="42dp"
+                android:text="Exit App"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:background="@drawable/btn_danger_pill" />
+        </LinearLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

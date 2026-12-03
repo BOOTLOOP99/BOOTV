@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_root"
+    android:layout_width="210dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginRight="14dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Thumbnail Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:background="@drawable/bg_video_card">
+
+        <!-- Thumbnail Image / Fallback -->
+        <ImageView
+            android:id="@+id/img_thumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_thumbnail_spicy" />
+
+        <!-- Gradient Vignette -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/card_overlay_spicy" />
+
+        <!-- Top Right: Favorite Heart -->
+        <TextView
+            android:id="@+id/btn_fav_heart"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="top|right"
+            android:layout_margin="8dp"
+            android:gravity="center"
+            android:text="♡"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:background="@drawable/bg_fav_circle" />
+
+        <!-- Bottom Left: SISKA TV Watermark Badge -->
+        <TextView
+            android:id="@+id/txt_watermark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|left"
+            android:layout_margin="6dp"
+            android:text="SISKA TV"
+            android:textColor="#D9FFFFFF"
+            android:textSize="8sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:background="@drawable/badge_watermark_siska"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp" />
+
+        <!-- Bottom Right: Duration Pill -->
+        <TextView
+            android:id="@+id/txt_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|right"
+            android:layout_margin="6dp"
+            android:text="30:51"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:background="@drawable/badge_duration_pill"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp" />
+    </FrameLayout>
+
+    <!-- Video Title -->
+    <TextView
+        android:id="@+id/txt_video_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Codi Vore, Chantal Danielle, Skyla Sun - Two Brats Beg For Her Stra..."
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:lineSpacingExtra="2dp" />
+
+    <!-- Studio / Category Tag -->
+    <TextView
+        android:id="@+id/txt_video_studio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:text="Brazzers"
+        android:textColor="@color/catalog_text_muted"
+        android:textSize="11sp"
+        android:singleLine="true"
+        android:ellipsize="end" />
+
+</LinearLayout>

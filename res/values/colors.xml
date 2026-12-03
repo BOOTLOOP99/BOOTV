@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="dark_bg">#FF08090D</color>
+    <color name="accent_red">#FFFF2035</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#FF8E929E</color>
+    <color name="translucent_dark">#B308090D</color>
+    <color name="hud_bg">#EB12141F</color>
+    <color name="seek_blue">#FF00A8FF</color>
+
+    <!-- Glassmorphic & Modern Streaming Palette -->
+    <color name="glass_panel_bg">#CC0E1018</color>
+    <color name="glass_border">#33FFFFFF</color>
+    <color name="glass_btn_bg">#29FFFFFF</color>
+    <color name="glass_btn_pressed">#4DFFFFFF</color>
+    <color name="neon_cyan">#FF00E5FF</color>
+    
+    <!-- Material 3 Streaming Palette -->
+    <color name="m3_surface_dark">#F010121B</color>
+    <color name="m3_surface_card">#F5171924</color>
+    <color name="m3_surface_tonal">#FF242738</color>
+    <color name="m3_surface_variant">#FF31354A</color>
+    <color name="m3_primary">#FFFF2035</color>
+    <color name="m3_primary_glow">#4DFF2035</color>
+    <color name="m3_secondary_text">#FFA2A8B8</color>
+    <color name="m3_outline">#33FFFFFF</color>
+    <color name="m3_overlay_gradient_start">#E6000000</color>
+    <color name="m3_overlay_gradient_end">#00000000</color>
+
+    <!-- YouTube & Streaming App System Palette -->
+    <color name="yt_red">#FFFF2035</color>
+    <color name="yt_dark_bg">#FF08090D</color>
+    <color name="yt_surface">#FF141622</color>
+    <color name="yt_surface_card">#FF1A1C2C</color>
+    <color name="yt_chip_bg">#29FFFFFF</color>
+    <color name="yt_chip_selected_bg">#FFFFFFFF</color>
+    <color name="yt_chip_selected_text">#FF08090D</color>
+    <color name="yt_text_primary">#FFFFFFFF</color>
+    <color name="yt_text_secondary">#FFA8AEC0</color>
+    <color name="yt_bottom_nav_bg">#F20A0B10</color>
+    <color name="yt_miniplayer_bg">#F0161824</color>
+    <color name="yt_divider">#26FFFFFF</color>
+    <color name="yt_seek_track">#33FFFFFF</color>
+    <color name="yt_seek_buffer">#66FFFFFF</color>
+
+    <!-- Modern Dark Streaming UI Palette (Reference Image) -->
+    <color name="brand_pink_red">#FFFF2B6D</color>
+    <color name="brand_gradient_start">#FFFF3B30</color>
+    <color name="brand_gradient_end">#FFFF2D55</color>
+    <color name="catalog_dark_bg">#FF0D0E13</color>
+    <color name="catalog_card_bg">#FF171822</color>
+    <color name="catalog_card_stroke">#FF262736</color>
+    <color name="catalog_search_bg">#FF1A1B25</color>
+    <color name="catalog_search_stroke">#FF2B2C3D</color>
+    <color name="catalog_btn_dark_bg">#FF1E202C</color>
+    <color name="catalog_btn_dark_stroke">#FF2E3042</color>
+    <color name="catalog_badge_featured">#FF262838</color>
+    <color name="catalog_badge_new">#FF00D26A</color>
+    <color name="catalog_text_muted">#FF8E8E9F</color>
+</resources>

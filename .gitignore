@@ -1,0 +1,27 @@
+# Built binaries & intermediate directories
+build/
+*.apk
+!BOOTV.apk
+*.apk.idsig
+*.zip
+
+# Keystores & sensitive credentials
+*.keystore
+*.jks
+git-ssh.sh
+push.sh
+
+# IDE & Editor files
+.idea/
+*.iml
+.gradle/
+.vscode/
+
+# System & OS junk
+.DS_Store
+Thumbs.db
+
+# Tracker privacy safeguard
+*tracker*
+*TRACKER*
+

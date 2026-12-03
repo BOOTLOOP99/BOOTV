@@ -1,0 +1,9 @@
+{
+  "maintenance": false,
+  "forceUpdate": false,
+  "title": "Server Maintenance",
+  "message": "The app is currently under maintenance. Please check back soon.",
+  "latestVersion": "1.0",
+  "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
+  "changelog": "Fresh stable BOOTV v1.0 (versionCode 52)"
+}

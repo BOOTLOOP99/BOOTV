@@ -1,0 +1,9 @@
+{
+  "versionCode": 52,
+  "versionName": "1.0",
+  "minRequiredVersion": 52,
+  "forceUpdate": false,
+  "killSwitch": false,
+  "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
+  "changelog": "Fresh stable BOOTV v1.0 (versionCode 52)"
+}
