@@ -1,9 +1,9 @@
 {
-  "versionCode": 52,
-  "versionName": "1.0",
-  "minRequiredVersion": 52,
-  "forceUpdate": false,
+  "versionCode": 53,
+  "versionName": "1.1",
+  "minRequiredVersion": 53,
+  "forceUpdate": true,
   "killSwitch": false,
   "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
-  "changelog": "Fresh stable BOOTV v1.0 (versionCode 52)"
+  "changelog": "• Fixed fullscreen orientation (prevents upside-down portrait)\n• Fixed global volume up/down gesture\n• Default to highest available video quality in every section"
 }

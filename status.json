@@ -1,9 +1,9 @@
 {
   "maintenance": false,
-  "forceUpdate": false,
+  "forceUpdate": true,
   "title": "Server Maintenance",
   "message": "The app is currently under maintenance. Please check back soon.",
-  "latestVersion": "1.0",
+  "latestVersion": "1.1",
   "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
-  "changelog": "Fresh stable BOOTV v1.0 (versionCode 52)"
+  "changelog": "• Fixed fullscreen orientation (prevents upside-down portrait)\n• Fixed global volume up/down gesture\n• Default to highest available video quality in every section"
 }
