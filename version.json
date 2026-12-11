@@ -1,0 +1,9 @@
+{
+  "versionCode": 66,
+  "versionName": "2.4",
+  "minRequiredVersion": 66,
+  "forceUpdate": true,
+  "killSwitch": false,
+  "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
+  "changelog": "Update v2.4 available"
+}
