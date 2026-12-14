@@ -3,7 +3,7 @@
   "forceUpdate": true,
   "title": "Server Maintenance",
   "message": "The app is currently under maintenance. Please check back soon.",
-  "latestVersion": "2.4",
+  "latestVersion": "2.5",
   "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
-  "changelog": "Update v2.4 available"
+  "changelog": "v2.5: Native Rust streaming & disk cache, HLS prefetching, Liquid Glass lens toolbars, redesigned icon & 120Hz GPU rendering"
 }
