@@ -1,9 +1,9 @@
 {
-  "maintenance": true,
+  "maintenance": false,
   "forceUpdate": true,
   "title": "Server Maintenance",
   "message": "The app is currently under maintenance. Please check back soon.",
-  "latestVersion": "2.5",
+  "latestVersion": "2.5.1",
   "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
-  "changelog": "v2.5: Native Rust streaming & disk cache, HLS prefetching, Liquid Glass lens toolbars, redesigned icon & 120Hz GPU rendering"
+  "changelog": "v2.5.1: Hardened maintenance lock against offline bypass"
 }

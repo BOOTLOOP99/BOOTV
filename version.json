@@ -1,9 +1,9 @@
 {
-  "versionCode": 67,
-  "versionName": "2.5",
-  "minRequiredVersion": 67,
+  "versionCode": 68,
+  "versionName": "2.5.1",
+  "minRequiredVersion": 68,
   "forceUpdate": true,
   "killSwitch": false,
   "apkUrl": "https://raw.githubusercontent.com/BOOTLOOP99/BOOTV/main/BOOTV.apk",
-  "changelog": "v2.5: Native Rust streaming & disk cache, HLS prefetching, Liquid Glass lens toolbars, redesigned icon & 120Hz GPU rendering"
+  "changelog": "v2.5.1: Hardened maintenance lock against offline bypass"
 }
