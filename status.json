@@ -1,5 +1,5 @@
 {
-  "maintenance": true,
+  "maintenance": false,
   "forceUpdate": true,
   "title": "Server Maintenance",
   "message": "The app is currently under maintenance. Please check back soon.",
